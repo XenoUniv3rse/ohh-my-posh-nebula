@@ -1,0 +1,271 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "console_title_template": "{{ if .Root }}⚡ {{ end }}{{ .Folder }}",
+  "palette": {
+    "surface": "#313244",
+    "surface-hi": "#45475a",
+    "text": "#cdd6f4",
+    "subtle": "#a6adc8",
+    "muted": "#7f849c",
+    "rule": "#6c7086",
+
+    "os": "#74c7ec",
+    "path": "#89b4fa",
+    "on-path": "#11111b",
+    "host": "#cba6f7",
+    "on-host": "#11111b",
+
+    "git-clean": "#a6e3a1",
+    "git-dirty": "#f9e2af",
+    "git-sync": "#b4befe",
+    "git-diverged": "#eba0ac",
+    "on-git-clean": "#11111b",
+    "on-git-dirty": "#11111b",
+    "on-git-sync": "#11111b",
+    "on-git-diverged": "#11111b",
+
+    "ok": "#a6e3a1",
+    "err": "#f38ba8",
+
+    "py": "#ffd43b",
+    "node": "#8cc84b",
+    "go": "#00add8",
+    "rust": "#ff7043",
+    "java": "#e76f00",
+    "dotnet": "#a06bff",
+    "ruby": "#e05d55",
+    "php": "#8892bf",
+    "lua": "#5a9bf6"
+  },
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "p:rule",
+          "template": "╭─"
+        },
+        {
+          "type": "os",
+          "style": "diamond",
+          "leading_diamond": "",
+          "background": "p:surface-hi",
+          "foreground": "p:os",
+          "options": {
+            "alpine": "",
+            "arch": "",
+            "cachyos": "",
+            "centos": "",
+            "debian": "",
+            "elementary": "",
+            "endeavouros": "",
+            "fedora": "",
+            "gentoo": "",
+            "linux": "",
+            "macos": "",
+            "manjaro": "",
+            "mint": "",
+            "nixos": "",
+            "omarchy": "",
+            "opensuse": "",
+            "raspbian": "",
+            "ubuntu": "",
+            "windows": "",
+            "wsl": ""
+          },
+          "template": " {{ if .Root }}<p:err></> {{ end }}{{ .Icon }} "
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "p:path",
+          "foreground": "p:on-path",
+          "options": {
+            "style": "full",
+            "home_icon": "~",
+            "folder_separator_icon": "/"
+          },
+          "template": " {{ .Path }} "
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "p:git-clean",
+          "background_templates": [
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:git-diverged{{ end }}",
+            "{{ if or (gt .Ahead 0) (gt .Behind 0) }}p:git-sync{{ end }}",
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:git-dirty{{ end }}"
+          ],
+          "foreground": "p:on-git-clean",
+          "foreground_templates": [
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:on-git-diverged{{ end }}",
+            "{{ if or (gt .Ahead 0) (gt .Behind 0) }}p:on-git-sync{{ end }}",
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}p:on-git-dirty{{ end }}"
+          ],
+          "options": {
+            "fetch_status": true,
+            "fetch_upstream_icon": true,
+            "fetch_stash_count": true,
+            "fetch_worktree_count": true,
+            "branch_template": "{{ trunc 28 .Branch }}"
+          },
+          "template": " {{ .UpstreamIcon }}{{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} │{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }}  {{ .StashCount }}{{ end }}{{ if gt .WorktreeCount 0 }}  {{ .WorktreeCount }}{{ end }} "
+        },
+        {
+          "type": "python",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "p:surface",
+          "foreground": "p:text",
+          "options": {
+            "display_mode": "context",
+            "fetch_virtual_env": true,
+            "home_enabled": false
+          },
+          "template": " <p:py></>{{ if .Full }} {{ .Full }}{{ end }}{{ if .Venv }} <p:muted>│</> {{ .Venv }}{{ end }} "
+        },
+        {
+          "type": "node",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "p:surface",
+          "foreground": "p:text",
+          "options": { "display_mode": "files", "fetch_package_manager": true },
+          "template": " <p:node></>{{ if .Full }} {{ .Full }}{{ end }}{{ if .PackageManagerIcon }} <p:muted>│</> {{ .PackageManagerIcon }}{{ end }} "
+        },
+        {
+          "type": "go",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "p:surface",
+          "foreground": "p:text",
+          "options": { "display_mode": "files" },
+          "template": " <p:go></>{{ if .Full }} {{ .Full }}{{ end }} "
+        },
+        {
+          "type": "rust",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "p:surface",
+          "foreground": "p:text",
+          "options": { "display_mode": "files" },
+          "template": " <p:rust></>{{ if .Full }} {{ .Full }}{{ end }} "
+        },
+        {
+          "type": "java",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "p:surface",
+          "foreground": "p:text",
+          "options": { "display_mode": "files" },
+          "template": " <p:java></>{{ if .Full }} {{ .Full }}{{ end }} "
+        },
+        {
+          "type": "dotnet",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "p:surface",
+          "foreground": "p:text",
+          "options": { "display_mode": "files" },
+          "template": " <p:dotnet></>{{ if .Full }} {{ .Full }}{{ end }} "
+        },
+        {
+          "type": "ruby",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "p:surface",
+          "foreground": "p:text",
+          "options": { "display_mode": "files" },
+          "template": " <p:ruby></>{{ if .Full }} {{ .Full }}{{ end }} "
+        },
+        {
+          "type": "php",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "p:surface",
+          "foreground": "p:text",
+          "options": { "display_mode": "files" },
+          "template": " <p:php></>{{ if .Full }} {{ .Full }}{{ end }} "
+        },
+        {
+          "type": "lua",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "p:surface",
+          "foreground": "p:text",
+          "options": { "display_mode": "files" },
+          "template": " <p:lua></>{{ if .Full }} {{ .Full }}{{ end }} "
+        },
+        {
+          "type": "session",
+          "style": "powerline",
+          "powerline_symbol": "",
+          "background": "p:host",
+          "foreground": "p:on-host",
+          "template": " {{ if .SSHSession }}{{ else }}{{ end }} {{ .HostName }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "overflow": "hide",
+      "segments": [
+        {
+          "type": "executiontime",
+          "style": "diamond",
+          "leading_diamond": "",
+          "trailing_diamond": "",
+          "background": "p:surface",
+          "foreground": "p:subtle",
+          "options": { "threshold": 0, "style": "austin" },
+          "template": " <p:muted></> {{ .FormattedMs }} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "p:rule",
+          "template": "│"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "p:rule",
+          "template": "╰─"
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:ok",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}p:err{{ end }}"
+          ],
+          "options": { "always_enabled": true },
+          "template": "❯"
+        }
+      ]
+    }
+  ]
+}
