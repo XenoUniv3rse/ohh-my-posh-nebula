@@ -61,7 +61,6 @@ Every colour is in the `palette` block at the top of the file:
 
 ```jsonc
 "path":     "#89b4fa",   // the path block
-"host":     "#cba6f7",   // the hostname block
 "git-clean":"#a6e3a1",   // git: clean / dirty / ahead-behind / diverged
 "rule":     "#6c7086",   // the ╭─ │ ╰─ frame
 ```

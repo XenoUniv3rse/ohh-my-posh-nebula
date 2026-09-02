@@ -203,14 +203,6 @@
           "foreground": "p:text",
           "options": { "display_mode": "files" },
           "template": " <p:lua></>{{ if .Full }} {{ .Full }}{{ end }} "
-        },
-        {
-          "type": "session",
-          "style": "powerline",
-          "powerline_symbol": "",
-          "background": "p:host",
-          "foreground": "p:on-host",
-          "template": " {{ if .SSHSession }}{{ else }}{{ end }} {{ .HostName }} "
         }
       ]
     },

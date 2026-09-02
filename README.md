@@ -1,18 +1,18 @@
 # Nebula
 
 An [oh-my-posh](https://ohmyposh.dev) prompt: a three-line frame with an OS
-badge, path, rich git status, language versions and hostname on the header row,
+badge, path, rich git status and language versions on the header row,
 the last command's runtime right-aligned, and the cursor on its own line.
 
 ```
-╭─   ~/Work/api   main ≡   ~2 │  +1    3.14.7 │ .venv    Ettiene-Laptop         1.3s
+╭─   ~/Work/api   main ≡   ~2 │  +1    3.14.7 │ .venv                     1.3s
 │
 ╰─❯
 ```
 
 The header reads left to right: OS badge, current path, git branch with
 ahead/behind and working/staged counts, whichever language toolchains the
-directory actually uses, and the hostname (with an SSH marker when remote).
+directory actually uses.
 The `❯` turns red when the last command exited non-zero.
 
 ## Two flavours
