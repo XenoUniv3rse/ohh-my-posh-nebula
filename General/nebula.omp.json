@@ -130,7 +130,7 @@
             "fetch_virtual_env": true,
             "home_enabled": false
           },
-          "template": " <p:py></>{{ if .Full }} {{ .Full }}{{ end }}{{ if .Venv }} <p:muted>│</> {{ .Venv }}{{ end }} "
+          "template": " <p:py></>{{ if .Full }} {{ .Full }}{{ end }}{{ if .Venv }} <p:muted>│</> {{ .Venv }}{{ end }} "
         },
         {
           "type": "node",
@@ -139,7 +139,7 @@
           "background": "p:surface",
           "foreground": "p:text",
           "options": { "display_mode": "files", "fetch_package_manager": true },
-          "template": " <p:node></>{{ if .Full }} {{ .Full }}{{ end }}{{ if .PackageManagerIcon }} <p:muted>│</> {{ .PackageManagerIcon }}{{ end }} "
+          "template": " <p:node></>{{ if .Full }} {{ .Full }}{{ end }}{{ if .PackageManagerIcon }} <p:muted>│</> {{ .PackageManagerIcon }}{{ end }} "
         },
         {
           "type": "go",
@@ -148,7 +148,7 @@
           "background": "p:surface",
           "foreground": "p:text",
           "options": { "display_mode": "files" },
-          "template": " <p:go></>{{ if .Full }} {{ .Full }}{{ end }} "
+          "template": " <p:go></>{{ if .Full }} {{ .Full }}{{ end }} "
         },
         {
           "type": "rust",
@@ -157,7 +157,7 @@
           "background": "p:surface",
           "foreground": "p:text",
           "options": { "display_mode": "files" },
-          "template": " <p:rust></>{{ if .Full }} {{ .Full }}{{ end }} "
+          "template": " <p:rust></>{{ if .Full }} {{ .Full }}{{ end }} "
         },
         {
           "type": "java",
@@ -166,7 +166,7 @@
           "background": "p:surface",
           "foreground": "p:text",
           "options": { "display_mode": "files" },
-          "template": " <p:java></>{{ if .Full }} {{ .Full }}{{ end }} "
+          "template": " <p:java></>{{ if .Full }} {{ .Full }}{{ end }} "
         },
         {
           "type": "dotnet",
@@ -175,7 +175,7 @@
           "background": "p:surface",
           "foreground": "p:text",
           "options": { "display_mode": "files" },
-          "template": " <p:dotnet></>{{ if .Full }} {{ .Full }}{{ end }} "
+          "template": " <p:dotnet>󰌛</>{{ if .Full }} {{ .Full }}{{ end }} "
         },
         {
           "type": "ruby",
@@ -184,7 +184,7 @@
           "background": "p:surface",
           "foreground": "p:text",
           "options": { "display_mode": "files" },
-          "template": " <p:ruby></>{{ if .Full }} {{ .Full }}{{ end }} "
+          "template": " <p:ruby></>{{ if .Full }} {{ .Full }}{{ end }} "
         },
         {
           "type": "php",
@@ -193,7 +193,7 @@
           "background": "p:surface",
           "foreground": "p:text",
           "options": { "display_mode": "files" },
-          "template": " <p:php></>{{ if .Full }} {{ .Full }}{{ end }} "
+          "template": " <p:php></>{{ if .Full }} {{ .Full }}{{ end }} "
         },
         {
           "type": "lua",
@@ -202,7 +202,7 @@
           "background": "p:surface",
           "foreground": "p:text",
           "options": { "display_mode": "files" },
-          "template": " <p:lua></>{{ if .Full }} {{ .Full }}{{ end }} "
+          "template": " <p:lua></>{{ if .Full }} {{ .Full }}{{ end }} "
         },
         {
           "type": "session",

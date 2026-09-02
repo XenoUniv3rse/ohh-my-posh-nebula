@@ -5,7 +5,7 @@ badge, path, rich git status, language versions and hostname on the header row,
 the last command's runtime right-aligned, and the cursor on its own line.
 
 ```
-╭─  ~/Work/api   main ≡  ~2 │  +1   3.14.7 │ .venv   Ettiene-Laptop       1.3s
+╭─   ~/Work/api   main ≡   ~2 │  +1    3.14.7 │ .venv    Ettiene-Laptop         1.3s
 │
 ╰─❯
 ```
