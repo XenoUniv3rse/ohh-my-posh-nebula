@@ -1,7 +1,7 @@
-# Nebula (fixed pastel palette)
+# Nebula (fixed Monokai Pro palette)
 
-The same prompt as [`../Omarchy`](../Omarchy), with the pastel
-[Catppuccin Mocha](https://catppuccin.com) palette hardcoded. One file, nothing
+The same prompt as [`../Omarchy`](../Omarchy), with the
+[Monokai Pro](https://monokai.pro) palette hardcoded. One file, nothing
 to generate - for macOS, or any machine without Omarchy.
 
 ## Install
@@ -60,9 +60,9 @@ commands slower than half a second.
 Every colour is in the `palette` block at the top of the file:
 
 ```jsonc
-"path":     "#89b4fa",   // the path block
-"git-clean":"#a6e3a1",   // git: clean / dirty / ahead-behind / diverged
-"rule":     "#6c7086",   // the ╭─ │ ╰─ frame
+"path":     "#78dce8",   // the path block
+"git-clean":"#a9dc76",   // git: clean / dirty / ahead-behind / diverged
+"rule":     "#727072",   // the ╭─ │ ╰─ frame
 ```
 
 The `on-*` entries are the text colour drawn *on* the block of the same name -

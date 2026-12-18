@@ -20,7 +20,7 @@ The `❯` turns red when the last command exited non-zero.
 | | |
 |---|---|
 | [`Omarchy/`](Omarchy) | Installs the prompt on [Omarchy](https://omarchy.org) and wires it to **follow the desktop theme** - switch themes and the prompt re-colours itself on the next prompt, in every open terminal. |
-| [`General/`](General) | The same prompt with a fixed pastel (Catppuccin Mocha) palette, for macOS or any other machine. One file, no dependencies beyond oh-my-posh. |
+| [`General/`](General) | The same prompt with a fixed Monokai Pro palette, for macOS or any other machine. One file, no dependencies beyond oh-my-posh. |
 
 Both need [oh-my-posh](https://ohmyposh.dev) and a
 [Nerd Font](https://www.nerdfonts.com) - the prompt is built from Nerd Font
